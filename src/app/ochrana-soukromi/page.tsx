@@ -91,7 +91,9 @@ export default function OchranaSoukromi() {
           Pokud měření povolíte, používáme službu Vercel Web Analytics. Ta nepoužívá cookies a nevytváří profil
           návštěvníka: zaznamená zobrazené stránky, zdroj návštěvy, typ zařízení a prohlížeče, zemi a odeslání
           poptávky, a výsledky nám ukazuje jen souhrnně. Právním základem je váš souhlas (čl. 6 odst. 1 písm. a)
-          GDPR). Bez souhlasu se měřicí skript vůbec nenačte.
+          GDPR). Se stejným souhlasem měříme službou Vercel Speed Insights i rychlost načítání stránek (časy
+          vykreslení a odezvy, typ zařízení a stránku), opět bez cookies a jen souhrnně. Bez souhlasu se žádný
+          měřicí skript nenačte.
         </P>
         <P>
           Souhlas můžete kdykoli odvolat nebo změnit odkazem „Nastavení měření“ v patičce webu. Odvolání nemá vliv
