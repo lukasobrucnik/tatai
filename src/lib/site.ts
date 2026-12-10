@@ -15,14 +15,21 @@ export const SITE_NAME = "TATAI";
  *  the three can never drift apart. */
 export const SITE_TAGLINE = "Střechy a dřevostavby na Moravě";
 
+/** Do ~155 znaků, ať ji Google ve výsledcích neusekne. */
 export const SITE_DESCRIPTION =
-  "Ploché, šikmé i zelené střechy, krokevní izolace a dřevostavby na Moravě. Domy vyrábíme v hale, takže do nich neprší — za cenu zděného domu a k nastěhování do 3 měsíců. Olomouc.";
+  "Ploché, šikmé i zelené střechy a dřevostavby na Moravě. Domy stavíme v hale, do konstrukce neprší. Cena jako zděný dům, nastěhování do 3 měsíců. Olomouc.";
 
-/** Routes that exist as real pages — the sitemap's source of truth. */
+/** Titulek úvodní stránky: hledané výrazy a město napřed, značka na konci. */
+export const SITE_TITLE = `Střechy a dřevostavby na Moravě, Olomouc — ${SITE_NAME}`;
+
+/** Routes that exist as real pages — the sitemap's source of truth.
+ *  `lastModified` = datum poslední skutečné změny obsahu. Ruční, ne čas buildu:
+ *  datum, které se mění s každým nasazením, Google přestane brát vážně.
+ *  Při změně obsahu stránky datum posunout. */
 export const ROUTES = [
-  { path: "/", priority: 1, changeFrequency: "monthly" as const },
-  { path: "/ochrana-soukromi", priority: 0.3, changeFrequency: "yearly" as const },
-  { path: "/obchodni-podminky", priority: 0.3, changeFrequency: "yearly" as const },
+  { path: "/", priority: 1, changeFrequency: "monthly" as const, lastModified: "2026-12-10" },
+  { path: "/ochrana-soukromi", priority: 0.3, changeFrequency: "yearly" as const, lastModified: "2026-11-28" },
+  { path: "/obchodni-podminky", priority: 0.3, changeFrequency: "yearly" as const, lastModified: "2026-11-19" },
 ];
 
 /** Společný základ openGraph pro podstránky. Next metadata slučuje jen

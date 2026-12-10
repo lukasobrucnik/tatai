@@ -77,6 +77,21 @@ export function BusinessSchema() {
   return <Script id="schema-business" data={data} />;
 }
 
+/** Web jako celek: název a jazyk, vydavatel odkazuje na firmu výše. */
+export function WebSiteSchema() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    inLanguage: "cs",
+    publisher: { "@id": `${SITE_URL}/#business` },
+  };
+
+  return <Script id="schema-website" data={data} />;
+}
+
 export function FaqSchema() {
   const data = {
     "@context": "https://schema.org",

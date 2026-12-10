@@ -5,9 +5,9 @@ import { CookieConsent } from "@/components/cookie-consent";
 import { CustomCursor } from "@/components/custom-cursor";
 import { MotionProvider } from "@/components/motion-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { BusinessSchema } from "@/components/structured-data";
+import { BusinessSchema, WebSiteSchema } from "@/components/structured-data";
 import { COMPANY_NAME } from "@/lib/data";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   // to follow — the card then falls back to bare text.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    default: SITE_TITLE,
     // Sub-pages pass their own short title; this keeps the firm's name on the
     // end of it without every page repeating the construction by hand.
     template: `%s — ${SITE_NAME}`,
@@ -64,12 +64,12 @@ export const metadata: Metadata = {
     locale: "cs_CZ",
     url: "/",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in the host's environment and the
@@ -110,6 +110,7 @@ export default function RootLayout({
         {/* Site-wide: the firm is the same firm on every page. The questions
             are marked up only where they are answered — see page.tsx. */}
         <BusinessSchema />
+        <WebSiteSchema />
         </MotionProvider>
       </body>
     </html>
